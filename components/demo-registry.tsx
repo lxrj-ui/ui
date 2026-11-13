@@ -28,6 +28,9 @@ import {
   ScrollAreaDemo,
 } from "./base-ui-gallery";
 import { TopbarDemo } from "./ui/topbar";
+import { SidebarAppDemo } from "./ui/sidebar-app";
+// แถวโมเดลแบบ list (OpenRouter) — demo อยู่ในไฟล์เดียวกับ component
+import { ModelCardDemo } from "./ui/model-card";
 
 export interface DemoEntry {
   title: string;
@@ -51,6 +54,8 @@ export const demoRegistry: Record<string, DemoEntry> = {
   "fieldset": { title: "Fieldset", category: "Form", description: "Grouped fields with a legend and disabled state.", Demo: FieldsetDemo },
   "form": { title: "Form", category: "Form", description: "Composable form layout with validation.", Demo: FormDemo },
   "meter": { title: "Meter", category: "Data Display", description: "A single value within a known range, e.g. storage used.", Demo: MeterDemo },
+  // แถวโมเดลแบบ list ของ OpenRouter — ใช้ที่ /models และหน้า rankings ได้
+  "model-card": { title: "Model Card", category: "Data Display", description: "Row-style list item for a model: name with modality badges, description, category pills and metadata.", Demo: ModelCardDemo },
   "progress": { title: "Progress", category: "Data Display", description: "Task-completion bar.", Demo: ProgressDemo },
   "preview-card": { title: "Preview Card", category: "Overlay", description: "Hover preview popover with image and text.", Demo: PreviewCardDemo },
   "tooltip": { title: "Tooltip", category: "Overlay", description: "Transient hint shown on hover or focus.", Demo: TooltipDemo },
@@ -65,5 +70,7 @@ export const demoRegistry: Record<string, DemoEntry> = {
   "menubar": { title: "Menubar", category: "Navigation", description: "Application menu bar.", Demo: MenubarDemo },
   "navigation-menu": { title: "Navigation Menu", category: "Navigation", description: "Site navigation with flyout panels.", Demo: NavigationMenuDemo },
   "topbar": { title: "Topbar", category: "Navigation", description: "App top bar with links and a right-aligned account menu.", Demo: TopbarDemo },
+  "sidebar-app": { title: "Sidebar (App)", category: "Navigation", description: "Account/workspace sidebar: 36px rows, muted icons, accent active state, Beta pills and a Sign out footer with tooltip.", Demo: SidebarAppDemo },
   "scroll-area": { title: "Scroll Area", category: "Data Display", description: "Custom scrollable region with a styled scrollbar.", Demo: ScrollAreaDemo },
 };
+
