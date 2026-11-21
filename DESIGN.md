@@ -751,6 +751,14 @@ Filled accent `default` for primary actions, `outline` for secondary. Destructiv
 
 Add `w-full` for full-width (mobile, auth, card footers). Disabled = `opacity-50` + no pointer events (see Controls).
 
+### Forms & validation
+
+- A **required field that is left empty** gets a red border (`var(--color-destructive)`) plus a short message and `aria-invalid="true"`; the error clears as soon as the field is valid.
+- Do **not** silently disable the submit button and leave the user guessing: keep it clickable, validate on submit, mark the missing fields, and focus/scroll the first one.
+- Validate on submit (and on blur for long forms), not on every keystroke.
+- Optional fields never show an error; empty means "use the default".
+- Required fields are labelled; helper text explains the expected format.
+
 ### Controls
 
 Checkboxes, radios, switches, and segmented active states all use the accent — it shows what's selected/on, which is meaningful. **Don't strip it for "minimalism."** Unchecked states use `foreground/30` for visible contrast. Radio selected = `border-primary`. Toggle = `shadow-lg` thumb, `foreground/30` track when unchecked (the same unchecked treatment as every control).
