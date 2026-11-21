@@ -411,3 +411,16 @@ svg:not([fill]) {
 .or-table-wrapper--page-scroll {
   overflow-x: auto;
 }
+
+
+/* ===== Motion utility: sidebar entrance (DESIGN.md §Motion inventory) =====
+   One-time slide from the left on mount. CSS keyframes (not state+rAF) so it
+   plays even when the page mounts during hydration. */
+@keyframes sidebar-in {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+.sidebar-enter { animation: sidebar-in 240ms ease-out 1 both; }
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-enter { animation: none; }
+}

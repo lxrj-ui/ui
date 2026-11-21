@@ -687,6 +687,30 @@ Shadows are used **sparingly** — only where something **floats above the page*
 
 Motion is **restrained and functional** — it confirms a state change, never decorates. Three durations: `fast` 150ms (hover/color shifts), `base` 200ms (most enter/exit, expand/collapse), `slow` 300ms (larger overlays — sheets, dialogs). Default hover transition is `transition-colors`; reserve transform/opacity transitions for overlays and disclosure. Always honor `prefers-reduced-motion` (drop transforms, keep opacity).
 
+#### Motion inventory (product UI)
+
+Only these may animate in app chrome:
+
+| Where | What | Rule |
+|-------|------|------|
+| Sidebar | one-time entrance from the left | CSS keyframe (240ms, ease-out), plays once per mount — never on route/tab/state changes |
+| Top loading bar | thin 2px line, left → right | the only animation triggered by navigation; scaleX only, never width/left |
+| Overlays / sheets / menus | enter/exit | transform + opacity, per the durations above |
+| Spinners, live-status dots, meters | loading / live state | allowed — they communicate state, not entrance |
+
+Not allowed: page/route transitions, card or list entrance animations, `key={pathname}` remount animations, animating page containers on navigation, decorative loops.
+
+Entrance animations on mount **must use CSS keyframes**, not a state flip + `requestAnimationFrame`: pages that mount during hydration may never paint the initial frame and the transition silently skips. Provide a `prefers-reduced-motion` variant that drops the transform.
+
+## Navigation & task flows
+
+- **One navigation surface per page.** Section tabs live in the sidebar; never duplicate a tab strip in the content area. Deep links use `?tab=…` and the sidebar reflects the active item.
+- **Add/edit an item = one form**, not a multi-step wizard: open an LXUI `Sheet` (the same pattern used to edit a table row), all fields in one place, save disabled until valid. Reserve wizards for first-run onboarding that creates several entities.
+- **Read before edit.** Show the real values from the source of truth first; never invent names or defaults for records that already exist.
+- **One entity per form.** Fields that must be unique (e.g. an interface port) are disabled when already taken.
+- **Destructive actions** ask for confirmation and state what happens to dependents.
+- **Panels stay inside their parent card:** anchored `absolute inset-y-0`, the parent provides the height, the panel scrolls internally, and it never overflows the card.
+
 ## Shapes
 
 Five radius tokens, even values only:
