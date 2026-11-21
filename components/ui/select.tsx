@@ -112,7 +112,7 @@ function SelectContent({ className, children, ...props }: React.HTMLAttributes<H
   return (
     <div
       className={cn(
-        "absolute top-full z-50 mt-1 w-full min-w-[180px] rounded-md border bg-[var(--color-popover)] p-1 shadow-md",
+        "absolute top-full z-50 mt-1 max-h-60 w-full min-w-[180px] overflow-y-auto rounded-md border bg-[var(--color-popover)] p-1 shadow-md",
         className
       )}
       style={{ borderColor: "var(--color-border)" }}

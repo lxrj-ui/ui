@@ -757,6 +757,8 @@ Checkboxes, radios, switches, and segmented active states all use the accent —
 
 **Disabled** (any control or button): `opacity-50` + `pointer-events-none`. Don't recolor — the dimmed state reads consistently in both themes.
 
+**Dropdowns** cap their height (`max-h-60`) and scroll internally — they must never stretch the page.
+
 When a control marks something *selectable* — an option card, a toggle button, a pickable row — its placement and the surface it sits on follow **Selection states** below.
 
 ### Selection states
