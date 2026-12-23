@@ -81,7 +81,7 @@ function TableHead({ className, numeric, grid, sortable, sortDirection, onSort, 
   return (
     <th
       className={cn(
-        "h-9 px-4 text-[12px] text-left font-medium align-middle",
+        "h-9 px-4 text-sm text-left font-medium align-middle",
         numeric && "text-right tabular-nums",
         grid && "or-table__cell--grid",
         sortable && "cursor-pointer select-none hover:text-foreground transition-colors",
