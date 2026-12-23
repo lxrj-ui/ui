@@ -1,11 +1,13 @@
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableCaption, TableEmpty } from "@/components/ui/table";
 import { TableHeadInfo } from "@/components/ui/table-head-info";
+import { StatusPill } from "@/components/ui/status-pill";
 import { OrModelsTable, type OrModelsColumn, type OrModelsRow } from "@/components/ui/or-models-table";
 import { Badge } from "@/components/ui/badge";
 import { CopyPageButton } from "@/components/copy-page-button";
 import { Pagination } from "@/components/pagination";
 import { OrTableSettings } from "@/components/or-table-settings";
 import { TableShellDemo } from "./shell-demo";
+import { SortableTableDemo } from "./sortable-demo";
 
 function AnatomyChip({ n, className }: { n: number; className?: string }) {
   return (
@@ -114,6 +116,35 @@ export default function TablePage() {
 <TableHead className="text-right">
   <TableHeadInfo label="Latency" content="Median latency across providers (p50, 30 min rolling window)." />
 </TableHead>`}
+      </pre>
+
+      <h2 className="text-base font-semibold mb-3">TableHead sortable — ลูกศรหน้า label</h2>
+      <p className="text-sm mb-3" style={{ color: "var(--color-muted-foreground)" }}>
+        ใช้ <code className="font-mono text-xs">TableHead sortable sortDirection onSort</code> — ลูกศรอยู่ซ้ายของข้อความ (absolute ในช่อง padding), ปกติซ่อน โชว์ ↕ ตอน hover, เรียงอยู่เป็น ↑/↓ สี primary, ตั้ง aria-sort อัตโนมัติ
+      </p>
+      <SortableTableDemo />
+      <pre className="rounded-md border p-4 text-xs overflow-x-auto font-mono leading-6 mb-10" style={{ backgroundColor: "var(--color-muted)" }}>
+        {`<TableHead sortable sortDirection="asc" onSort={() => setSort(...)}>Name</TableHead>`}
+      </pre>
+
+      <h2 className="text-base font-semibold mb-3">StatusPill — dot / icon (ปลั๊ก)</h2>
+      <p className="text-sm mb-3" style={{ color: "var(--color-muted-foreground)" }}>
+        <code className="font-mono text-xs">variant="dot"</code> = pill จุดสีในกรอบ · <code className="font-mono text-xs">variant="icon"</code> = วงกลมปลั๊ก (Plug/Unplug) + ข้อความแยก
+      </p>
+      <div className="mb-3 flex flex-wrap items-center gap-6 rounded-lg border bg-card p-4" style={{ borderColor: "var(--color-border)" }}>
+        <StatusPill status="online" />
+        <StatusPill status="offline" />
+        <StatusPill status="unknown" />
+        <StatusPill status="online" variant="icon" labels={{ online: "เชื่อมต่อ", offline: "ตัดการเชื่อมต่อ", unknown: "รอเชื่อม" }} />
+        <StatusPill status="offline" variant="icon" labels={{ online: "เชื่อมต่อ", offline: "ตัดการเชื่อมต่อ", unknown: "รอเชื่อม" }} />
+        <StatusPill status="unknown" variant="icon" labels={{ online: "เชื่อมต่อ", offline: "ตัดการเชื่อมต่อ", unknown: "รอเชื่อม" }} />
+      </div>
+      <pre className="rounded-md border p-4 text-xs overflow-x-auto font-mono leading-6 mb-10" style={{ backgroundColor: "var(--color-muted)" }}>
+        {`import { StatusPill } from "@/components/ui/status-pill"
+
+<StatusPill status="online" />
+<StatusPill status="online" variant="icon" />
+<StatusPill status="offline" variant="icon" />`}
       </pre>
 
       <h2 className="text-base font-semibold mb-3">Simple — invoices</h2>
