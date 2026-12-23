@@ -1,4 +1,5 @@
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableCaption, TableEmpty } from "@/components/ui/table";
+import { TableHeadInfo } from "@/components/ui/table-head-info";
 import { OrModelsTable, type OrModelsColumn, type OrModelsRow } from "@/components/ui/or-models-table";
 import { Badge } from "@/components/ui/badge";
 import { CopyPageButton } from "@/components/copy-page-button";
@@ -82,6 +83,38 @@ export default function TablePage() {
           <OrModelsTable columns={demoColumns} rows={demoRows} settings={<OrTableSettings />} density="regular" minWidth="900px" />
         </div>
       </div>
+
+      <h2 className="text-base font-semibold mb-3">TableHeadInfo — tooltip หัวตาราง</h2>
+      <p className="text-sm mb-3" style={{ color: "var(--color-muted-foreground)" }}>
+        หัวคอลัมน์มีเส้นประ + hover/focus แล้วขึ้น bubble ด้านบน (portal + fixed → ไม่โดน overflow-auto ของกรอบตารางตัด)
+        — pattern เดียวกับ openrouter.ai/models
+      </p>
+      <div className="mb-3 overflow-hidden rounded-lg border bg-card" style={{ borderColor: "var(--color-border)" }}>
+        <Table>
+          <TableHeader>
+            <TableRow className="hover:bg-transparent">
+              <TableHead>Model</TableHead>
+              <TableHead className="text-right">
+                <TableHeadInfo label="Latency" content="Median latency across providers (p50, 30 min rolling window)." />
+              </TableHead>
+              <TableHead className="text-right">
+                <TableHeadInfo label="Key Knocking" content="เคาะ TCP ที่พอร์ต knock ก่อนเชื่อมต่อ WinBox เพื่อยอมรับ IP ชั่วคราว" />
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow><TableCell>Example model</TableCell><TableCell numeric>858ms</TableCell><TableCell numeric>OFF</TableCell></TableRow>
+            <TableRow><TableCell>Another model</TableCell><TableCell numeric>1m 13s</TableCell><TableCell numeric>ON</TableCell></TableRow>
+          </TableBody>
+        </Table>
+      </div>
+      <pre className="rounded-md border p-4 text-xs overflow-x-auto font-mono leading-6 mb-10" style={{ backgroundColor: "var(--color-muted)" }}>
+        {`import { TableHeadInfo } from "@/components/ui/table-head-info"
+
+<TableHead className="text-right">
+  <TableHeadInfo label="Latency" content="Median latency across providers (p50, 30 min rolling window)." />
+</TableHead>`}
+      </pre>
 
       <h2 className="text-base font-semibold mb-3">Simple — invoices</h2>
       <div className="mb-10 overflow-hidden rounded-lg border bg-card" style={{ borderColor: "var(--color-border)" }}>
