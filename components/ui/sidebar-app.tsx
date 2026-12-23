@@ -46,7 +46,7 @@ function SidebarApp({ groups, backHref, backLabel = "Account", onSignOut, classN
       {backHref && (
         <Link
           href={backHref}
-          className="flex h-10 items-center gap-2.5 px-2 text-sm font-medium no-underline transition-colors hover:bg-[var(--color-card-hover)]"
+          className="flex h-10 items-center gap-2.5 px-2 text-[15px] font-medium no-underline transition-colors hover:bg-[var(--color-card-hover)]"
           style={{ color: "var(--color-muted-foreground)", borderBottom: "1px solid var(--color-border)", marginTop: 8 }}
         >
           <ArrowLeft size={16} strokeWidth={1.8} aria-hidden />
@@ -58,7 +58,7 @@ function SidebarApp({ groups, backHref, backLabel = "Account", onSignOut, classN
         <div key={group.label} className="px-3">
           {/* heading: 12px/500 · .05em · muted · leading 1.35 */}
           <h2
-            className="mt-4 mb-2 pl-1 text-[12px] font-medium uppercase leading-[1.35] tracking-[.05em]"
+            className="mt-4 mb-2 pl-1 text-[13px] font-medium uppercase leading-[1.35] tracking-[.05em]"
             style={{ color: "var(--color-muted-foreground)" }}
           >
             {group.label}
@@ -77,7 +77,7 @@ function SidebarApp({ groups, backHref, backLabel = "Account", onSignOut, classN
                   <span className="truncate">{item.label}</span>
                   {item.beta && (
                     <span
-                      className="ml-auto shrink-0 rounded-full px-[7px] py-[1px] text-[12px] font-semibold"
+                      className="ml-auto shrink-0 rounded-full px-[7px] py-[1px] text-[13px] font-semibold"
                       style={{
                         background: "color-mix(in srgb, var(--color-primary) 12%, transparent)",
                         color: "var(--color-primary)",
@@ -90,7 +90,7 @@ function SidebarApp({ groups, backHref, backLabel = "Account", onSignOut, classN
               );
 
               const cls =
-                "group flex min-h-9 items-center gap-2.5 rounded-md px-2 py-1.5 mb-px text-sm font-medium no-underline transition-colors hover:bg-[var(--color-card-hover)] hover:text-[var(--color-accent-foreground)]";
+                "group flex min-h-9 items-center gap-2.5 rounded-md px-2 py-1.5 mb-px text-[15px] font-medium no-underline transition-colors hover:bg-[var(--color-card-hover)] hover:text-[var(--color-accent-foreground)]";
 
               return item.href ? (
                 <Link
