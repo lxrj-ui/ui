@@ -30,7 +30,7 @@ export default function TextareaPage() {
 <Textarea placeholder="Type your message..." />`}
       </pre>
 
-      <Pagination prev={{ href: "/docs/components/form/input", label: "Input" }} next={{ href: "/docs/components/form/select", label: "Select" }} />
+      <Pagination prev={{ href: "/docs/components/form/input-save", label: "InputSave" }} next={{ href: "/docs/components/form/select", label: "Select" }} />
     </div>
   );
 }

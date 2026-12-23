@@ -44,7 +44,7 @@ export default function InputPage() {
 <HelperText error>Invalid email address.</HelperText>`}
       </pre>
 
-      <Pagination prev={{ href: "/docs/components/base/icon", label: "Icon" }} next={{ href: "/docs/components/form/textarea", label: "Textarea" }} />
+      <Pagination prev={{ href: "/docs/components/base/icon", label: "Icon" }} next={{ href: "/docs/components/form/input-save", label: "InputSave" }} />
     </div>
   );
 }

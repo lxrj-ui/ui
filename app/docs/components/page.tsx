@@ -17,6 +17,7 @@ const components = [
   ]},
   { category: "Form", items: [
     { name: "Input", href: "/docs/components/form/input", description: "Text input — default, search, password" },
+    { name: "InputSave", href: "/docs/components/form/input-save", description: "Input with inline reset/save buttons — spinner while saving" },
     { name: "Textarea", href: "/docs/components/form/textarea", description: "Multi-line text input" },
     { name: "Select", href: "/docs/components/form/select", description: "Dropdown select with chevron" },
     { name: "Checkbox", href: "/docs/components/form/checkbox", description: "Binary toggle — check/uncheck" },

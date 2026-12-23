@@ -52,6 +52,7 @@ export const docsNavGroups: DocsNavGroup[] = [
       { label: "Helper Text", href: "/docs/components/form/helper-text" },
       { label: "Icon", href: "/docs/components/base/icon", badge: "new", badgeVariant: "outline" },
       { label: "Input", href: "/docs/components/form/input" },
+      { label: "Input Save", href: "/docs/components/form/input-save", badge: "new", badgeVariant: "outline" },
       { label: "Label", href: "/docs/components/form/label" },
       { label: "Menu", href: "/docs/components/menu" },
       { label: "Menubar", href: "/docs/components/menubar" },
