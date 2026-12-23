@@ -84,28 +84,38 @@ function TableHead({ className, numeric, grid, sortable, sortDirection, onSort, 
         "h-[47px] px-2.5 py-1.5 text-sm text-left font-medium align-middle",
         numeric && "text-right tabular-nums",
         grid && "or-table__cell--grid",
-        sortable && "cursor-pointer select-none hover:text-foreground transition-colors",
+        sortable && "group/sort cursor-pointer select-none pl-6 hover:text-foreground transition-colors",
         className
       )}
       style={{ color: "var(--text-muted-strong, var(--color-muted-foreground))" }}
       onClick={sortable ? onSort : undefined}
+      aria-sort={props["aria-sort"] ?? (sortable && sortDirection ? (sortDirection === "asc" ? "ascending" : "descending") : undefined)}
       {...props}
     >
       {sortable ? (
-        <span className="inline-flex items-center gap-1.5">
-          {props.children}
-          <svg className="size-3.5 opacity-50" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-            {sortDirection === "asc" ? (
-              <path d="M4.5 6L7.5 3L10.5 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            ) : sortDirection === "desc" ? (
-              <path d="M4.5 9L7.5 12L10.5 9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            ) : (
-              <>
-                <path d="M4.5 6L7.5 3L10.5 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M4.5 9L7.5 12L10.5 9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </>
+        <span className="relative inline-flex items-center">
+          <span
+            className={cn(
+              "absolute right-full mr-1.5 inline-flex w-3.5 justify-center transition-colors",
+              sortDirection
+                ? "text-[var(--color-primary)] opacity-100"
+                : "opacity-0 group-hover/sort:opacity-100"
             )}
-          </svg>
+          >
+            <svg className="size-3.5" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+              {sortDirection === "asc" ? (
+                <path d="M4.5 6L7.5 3L10.5 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              ) : sortDirection === "desc" ? (
+                <path d="M4.5 9L7.5 12L10.5 9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              ) : (
+                <>
+                  <path d="M4.5 6L7.5 3L10.5 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M4.5 9L7.5 12L10.5 9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </>
+              )}
+            </svg>
+          </span>
+          {props.children}
         </span>
       ) : (
         props.children
