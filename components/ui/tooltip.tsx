@@ -1,5 +1,6 @@
 "use client";
 // components/ui/tooltip.tsx — LXUI Tooltip (bubble เหนือ/ใต้ anchor ตอน hover/focus)
+// interactive = Interactive Tooltip / Hover Card (bubble hoverable, clickable links/buttons) — ใช้ Popover ถ้า content เป็น interactive หลัก
 // DESIGN.md §Elevation: "Inverted micro-surfaces are allowed" → foreground-on-background inversion
 // (ไม่ฮาร์ดโค้ดสี — ใช้ token เพื่อรองรับ dark mode)
 
@@ -13,16 +14,26 @@ export interface TooltipProps {
   side?: "top" | "bottom";
   children: React.ReactNode;
   className?: string;
+  /** true = hover bubble ได้และคลิก content/link ข้างในได้ (default false) */
+  interactive?: boolean;
 }
 
-export function Tooltip({ content, side = "top", children, className }: TooltipProps) {
+export function Tooltip({ content, side = "top", children, className, interactive = false }: TooltipProps) {
   return (
     <span className="group/tooltip relative inline-flex">
       {children}
       <span
         role="tooltip"
         className={cn(
-          "pointer-events-none absolute left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-md bg-[var(--color-foreground)] px-2.5 py-2 text-[13px] font-medium text-[var(--color-background)] opacity-0 transition-opacity group-hover/tooltip:opacity-100 group-focus-within/tooltip:opacity-100",
+          "absolute left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-md bg-[var(--color-foreground)] px-2.5 py-2 text-[13px] font-medium text-[var(--color-background)] opacity-0 transition-opacity group-hover/tooltip:opacity-100 group-focus-within/tooltip:opacity-100",
+          interactive
+            ? cn(
+                "pointer-events-auto",
+                side === "top"
+                  ? "after:absolute after:inset-x-0 after:top-full after:h-2 after:content-['']"
+                  : "after:absolute after:inset-x-0 after:bottom-full after:h-2 after:content-['']",
+              )
+            : "pointer-events-none",
           side === "top" ? "bottom-[calc(100%+8px)]" : "top-[calc(100%+8px)]",
           className,
         )}
