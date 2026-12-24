@@ -25,15 +25,14 @@ export function Tooltip({ content, side = "top", children, className, interactiv
       <span
         role="tooltip"
         className={cn(
-          "absolute left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-md bg-[var(--color-foreground)] px-2.5 py-2 text-[13px] font-medium text-[var(--color-background)] opacity-0 transition-opacity group-hover/tooltip:opacity-100 group-focus-within/tooltip:opacity-100",
-          interactive
-            ? cn(
-                "pointer-events-auto",
-                side === "top"
-                  ? "after:absolute after:inset-x-0 after:top-full after:h-2 after:content-['']"
-                  : "after:absolute after:inset-x-0 after:bottom-full after:h-2 after:content-['']",
-              )
-            : "pointer-events-none",
+          "pointer-events-none absolute left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-md bg-[var(--color-foreground)] px-2.5 py-2 text-[13px] font-medium text-[var(--color-background)] opacity-0 transition-opacity group-hover/tooltip:opacity-100 group-focus-within/tooltip:opacity-100",
+          interactive &&
+            cn(
+              "group-hover/tooltip:pointer-events-auto group-focus-within/tooltip:pointer-events-auto",
+              side === "top"
+                ? "after:absolute after:inset-x-0 after:top-full after:h-2 after:content-['']"
+                : "after:absolute after:inset-x-0 after:bottom-full after:h-2 after:content-['']",
+            ),
           side === "top" ? "bottom-[calc(100%+8px)]" : "top-[calc(100%+8px)]",
           className,
         )}
