@@ -1,7 +1,7 @@
 "use client";
 
 import { Switch } from "@/components/ui/switch";
-import { Label } from "@/components/ui/input";
+import { Input, Label } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { CopyPageButton } from "@/components/copy-page-button";
 import { Pagination } from "@/components/pagination";
@@ -29,6 +29,19 @@ export default function SwitchPage() {
         <div className="flex items-center gap-2"><Switch /><Label>Off</Label></div>
         <div className="flex items-center gap-2"><Switch checked /><Label>On</Label></div>
         <div className="flex items-center gap-2"><Switch disabled /><Label>Disabled</Label></div>
+      </div>
+
+      <h2 className="text-base font-semibold mb-3">Pending value (disabled, not blurred)</h2>
+      <p className="text-sm mb-3" style={{ color: "var(--color-muted-foreground)" }}>
+        While the real value is being read, show the actual controls disabled (opacity-50 + pointer-events-none) — keep labels sharp, never blur or replace them with empty placeholder boxes.
+      </p>
+      <div className="mb-10" role="status" aria-label="Reading real value from device">
+        <div className="flex flex-wrap items-center gap-3 pointer-events-none select-none cursor-not-allowed" aria-hidden="true">
+          <Switch checked disabled />
+          <Input disabled readOnly value="18294" aria-label="Port" className="w-40" />
+          <Input disabled readOnly value="60" aria-label="Minutes" className="w-36" />
+          <span className="text-xs opacity-50">minutes : remember connected IP (max 3 months)</span>
+        </div>
       </div>
 
       <h2 className="text-base font-semibold mb-3">Code</h2>

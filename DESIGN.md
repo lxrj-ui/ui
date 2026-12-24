@@ -837,6 +837,8 @@ A **Chip** is the removable/interactive cousin of a badge — a neutral `muted` 
 
 Loading is **shape-preserving**, not a spinner-over-blank: render skeleton placeholders that match the real layout. Skeleton fill = `muted`, `animate-pulse`, the same radius as the element it stands in (`full` for avatars/pills, `md` for blocks). For multi-row lists/tables, keep the column layout and stagger row animation (~50ms each). Use an inline spinner (`LoadingDots` / a spinning glyph in `muted-foreground`) only for in-button or tiny-region waits — never a full-page spinner where a skeleton fits.
 
+**Pending real values.** While a control's actual value is still being read (e.g. from a device or API), keep the real control on screen in its disabled state — `opacity-50` + `pointer-events-none` — instead of blurring it or swapping in empty placeholder boxes. Keep the title/description sharp, dim the helper text alongside the controls, and keep the primary save action disabled until the read finishes. **Never use `blur` to signal a pending control.**
+
 ### Destructive confirmation
 
 Irreversible actions confirm in a dialog (`AlertDialog`): a `negative` framing (warning glyph + what's lost), then **Cancel (`outline`) on the left, Confirm (`destructive`) on the right**. The confirm button names the action ("Delete workspace"), never just "OK." Don't use a plain `default` accent button to confirm a destructive action.
