@@ -31,6 +31,15 @@ export default function SwitchPage() {
         <div className="flex items-center gap-2"><Switch disabled /><Label>Disabled</Label></div>
       </div>
 
+      <h2 className="text-base font-semibold mb-3">Pending (รอ — thumb ตรงกลาง)</h2>
+      <p className="text-sm mb-3" style={{ color: "var(--color-muted-foreground)" }}>
+        While waiting (e.g. sending a command to a device): thumb centered, grey track, click/keys do nothing — use instead of disabled so the user sees something is in progress.
+      </p>
+      <div className="flex items-center gap-6 mb-10">
+        <div className="flex items-center gap-2"><Switch checked pending /><Label>กำลังเปิด…</Label></div>
+        <div className="flex items-center gap-2"><Switch pending /><Label>กำลังปิด…</Label></div>
+      </div>
+
       <h2 className="text-base font-semibold mb-3">Pending value (disabled, not blurred)</h2>
       <p className="text-sm mb-3" style={{ color: "var(--color-muted-foreground)" }}>
         While the real value is being read, show the actual controls disabled (opacity-50 + pointer-events-none) — keep labels sharp, never blur or replace them with empty placeholder boxes.
