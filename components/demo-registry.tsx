@@ -31,6 +31,7 @@ import { TopbarDemo } from "./ui/topbar";
 import { SidebarAppDemo } from "./ui/sidebar-app";
 // แถวโมเดลแบบ list (OpenRouter) — demo อยู่ในไฟล์เดียวกับ component
 import { ModelCardDemo } from "./ui/model-card";
+import { VerificationDialogDemo } from "./ui/verification-dialog";
 
 export interface DemoEntry {
   title: string;
@@ -48,6 +49,7 @@ export const demoRegistry: Record<string, DemoEntry> = {
   "toggle-group": { title: "Toggle Group", category: "Action", description: "Multiple related toggles with single or multi selection.", Demo: ToggleGroupDemo },
   "number-field": { title: "Number Field", category: "Form", description: "Numeric input with stepper controls.", Demo: NumberFieldDemo },
   "otp-field": { title: "OTP Field", category: "Form", description: "One-time-passcode entry split into cells.", Demo: OtpFieldDemo },
+  "verification-dialog": { title: "Verification Dialog", category: "Overlay", description: "Step-up OTP dialog: enter the 6-digit code, Continue shows processing, then the dialog closes on success.", Demo: VerificationDialogDemo },
   "combobox": { title: "Combobox", category: "Form", description: "Text input with a filterable option list.", Demo: ComboboxDemo },
   "autocomplete": { title: "Autocomplete", category: "Form", description: "Async tag/value search with suggestions.", Demo: AutocompleteDemo },
   "field": { title: "Field", category: "Form", description: "Form field wrapper with label, hint and error.", Demo: FieldDemo },
