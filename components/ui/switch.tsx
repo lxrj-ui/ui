@@ -2,6 +2,8 @@
 
 import * as React from "react";
 
+import { Loader2 } from "lucide-react";
+
 import { cn } from "../../lib/utils";
 
 /**
@@ -58,10 +60,12 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
       >
         <span
           className={cn(
-            "pointer-events-none block h-5 w-5 rounded-full bg-background shadow-lg ring-0 transition-[translate,width] duration-200 ease-in-out",
-            pending ? "translate-x-3" : checked ? "translate-x-5" : "translate-x-0"
+            "pointer-events-none flex h-5 w-5 items-center justify-center rounded-full bg-background shadow-lg ring-0 transition-[translate,width] duration-200 ease-in-out",
+            pending ? "translate-x-2.5" : checked ? "translate-x-5" : "translate-x-0"
           )}
-        />
+        >
+            {pending && <Loader2 size={12} strokeWidth={2.5} aria-hidden className="animate-spin text-muted-foreground" />}
+          </span>
       </button>
     );
   }
